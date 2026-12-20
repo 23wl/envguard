@@ -9,11 +9,15 @@ A small, zero-dependency CLI for keeping environment variables honest.
 
 ## Install
 
+envguard is not published to npm yet. Clone and link it locally:
+
 ```bash
-npm install -g envguard
-# or run without installing
-npx envguard check
+git clone https://github.com/23wl/envguard.git
+cd envguard
+npm link
 ```
+
+Then `envguard` is available on your PATH. To remove it later, run `npm unlink -g envguard`.
 
 ## Usage
 

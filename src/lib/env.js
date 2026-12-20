@@ -61,8 +61,9 @@ function unquote(v) {
 }
 
 // Parse an annotation string like "type:number,required" or "required,type:url"
+// Variables with no annotation are required by default.
 export function parseAnnotation(comment) {
-  const ann = { type: "string", required: false, secret: false };
+  const ann = { type: "string", required: true, secret: false };
   if (!comment) return ann;
   const parts = comment.split(/[,\s]+/).filter(Boolean);
   for (const p of parts) {
