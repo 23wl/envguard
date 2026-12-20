@@ -1,0 +1,20 @@
+{
+  "name": "envguard",
+  "version": "1.0.0",
+  "description": "Validate .env files, generate .env.example, and scan source code for leaked secrets.",
+  "type": "module",
+  "bin": {
+    "envguard": "./bin/envguard.js"
+  },
+  "main": "./src/index.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node ./bin/envguard.js"
+  },
+  "keywords": ["env", "dotenv", "secrets", "cli", "validation", "security"],
+  "author": "23wl",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
