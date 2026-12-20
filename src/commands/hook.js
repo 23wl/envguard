@@ -32,6 +32,7 @@ export function runHook(opts = {}) {
     return { ok: true };
   }
 
+  // install
   if (fs.existsSync(hookPath)) {
     const content = fs.readFileSync(hookPath, "utf8");
     if (!content.includes("envguard")) {

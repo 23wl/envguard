@@ -16,6 +16,7 @@ export function loadSchema(opts) {
 export function validateAgainstSchema(value, rule) {
   if (!rule) return true;
   const type = rule.type || "string";
+  // reuse env validateValue by importing lazily
   if (rule.type && !validateValue(value, type)) return false;
   if (rule.pattern) {
     try { if (!new RegExp(rule.pattern).test(value)) return false; } catch { /* ignore */ }
@@ -27,3 +28,4 @@ export function validateAgainstSchema(value, rule) {
   if (rule.maxLength !== undefined && value.length > rule.maxLength) return false;
   return true;
 }
+

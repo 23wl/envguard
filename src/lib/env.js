@@ -15,6 +15,7 @@ export function parseEnv(text) {
     const key = line.slice(0, eq).trim();
     if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(key)) continue;
     let rest = line.slice(eq + 1);
+    // split off trailing comment (not inside quotes)
     let value = rest;
     let comment = "";
     const hashIdx = findCommentIndex(rest);
@@ -33,6 +34,7 @@ export function parseEnv(text) {
 }
 
 function findCommentIndex(s) {
+  // find a # not inside quotes
   let inSingle = false;
   let inDouble = false;
   for (let i = 0; i < s.length; i++) {
@@ -58,6 +60,7 @@ function unquote(v) {
   return v;
 }
 
+// Parse an annotation string like "type:number,required" or "required,type:url"
 export function parseAnnotation(comment) {
   const ann = { type: "string", required: true, secret: false };
   if (!comment) return ann;

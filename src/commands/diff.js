@@ -47,6 +47,7 @@ export function runSync(opts = {}) {
   let toText = read(toPath);
   const to = toText !== null ? parseEnv(toText).map : new Map();
   const lines = toText !== null ? toText.split(/\r?\n/) : [];
+  // add missing keys
   let added = 0;
   for (const [k, v] of from) {
     if (!to.has(k)) {
